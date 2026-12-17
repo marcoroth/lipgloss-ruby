@@ -44,6 +44,13 @@ end
 
 go_lib_path = File.join(go_lib_dir, "liblipgloss.a")
 
+# Development and preview Rubies (RUBY_PATCHLEVEL == -1) define RUBY_ABI_VERSION and look
+# up `ruby_abi_version` in every extension they load, so on darwin it has to be exported
+# next to Init_lipgloss. Release Rubies do not define the symbol, and exporting it there
+# would fail to link. Checked before $LDFLAGS is extended, since mkmf links its test
+# programs with $LDFLAGS and they do not define Init_lipgloss.
+ruby_abi_check = have_macro("RUBY_ABI_VERSION", "ruby.h")
+
 $LDFLAGS << " -L#{go_lib_dir}"
 $INCFLAGS << " -I#{go_lib_dir}"
 
@@ -51,6 +58,7 @@ case RbConfig::CONFIG["host_os"]
 when /darwin/
   $LDFLAGS << " -Wl,-load_hidden,#{go_lib_path}"
   $LDFLAGS << " -Wl,-exported_symbol,_Init_lipgloss"
+  $LDFLAGS << " -Wl,-exported_symbol,_ruby_abi_version" if ruby_abi_check
   $LDFLAGS << " -framework CoreFoundation -framework Security -framework SystemConfiguration"
   $LDFLAGS << " -lresolv"
 when /linux/
