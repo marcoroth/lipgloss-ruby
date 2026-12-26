@@ -2,5 +2,5 @@
 # rbs_inline: enabled
 
 module Lipgloss
-  VERSION = "0.2.3" #: String
+  VERSION = "0.3.0" #: String
 end
