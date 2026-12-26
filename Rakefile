@@ -44,7 +44,7 @@ begin
   # Ruby that the rake-compiler-dock images run natively. Passing it to
   # RakeCompilerDock.sh sets RBENV_VERSION in the container, so rbenv does not
   # try to use the Ruby named in .ruby-version, which the image does not have.
-  RCD_NATIVE_RUBY = "4.1.0-preview2"
+  RCD_NATIVE_RUBY = "4.1.0"
 
   def go_version
     go_mod = File.read("go/go.mod")
