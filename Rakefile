@@ -41,9 +41,6 @@ begin
     "x86_64-linux-musl" => { goos: "linux", goarch: "amd64", cc: "gcc" }
   }.freeze
 
-  # Ruby that the rake-compiler-dock images run natively. Passing it to
-  # RakeCompilerDock.sh sets RBENV_VERSION in the container, so rbenv does not
-  # try to use the Ruby named in .ruby-version, which the image does not have.
   RCD_NATIVE_RUBY = "4.1.0"
 
   def go_version
@@ -129,8 +126,6 @@ begin
 
         env = GO_PLATFORMS[platform]
 
-        # The rake-compiler-dock images do not ship Go. Install the version from go.mod,
-        # matching the container's own architecture (the images are multi-arch).
         build_script = <<~BASH
           case "$(uname -m)" in aarch64|arm64) GO_ARCH=arm64 ;; *) GO_ARCH=amd64 ;; esac && \
           curl -sSL https://go.dev/dl/go#{go_version}.linux-$GO_ARCH.tar.gz -o /tmp/go.tar.gz && \
